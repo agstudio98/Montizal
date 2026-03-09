@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/perfil.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @font-face {
+            font-family: 'Mea Culpa';
+            src: url('assets/fonts/MeaCulpa-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">Montizal</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Inicio</a></li>
+                <li><a href="catalogo.html" class="nav-link">Catálogo</a></li>
+                <li class="user-menu">
+                    <a href="#" class="nav-link user-link">
+                        <img src="assets/images/default-avatar.svg" alt="Avatar" id="navAvatar" class="user-avatar-small">
+                        <span id="userName">Usuario</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="perfil.html" class="dropdown-item active">
+                            <i class="fas fa-user"></i> Mi Perfil
+                        </a>
+                        <a href="#" onclick="logout()" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                        </a>
+                    </div>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-link">Inicio</a>
+        <a href="catalogo.html" class="mobile-link">Catálogo</a>
+        <a href="perfil.html" class="mobile-link">Mi Perfil</a>
+        <a href="#" onclick="logout()" class="mobile-link">Cerrar Sesión</a>
+    </div>
+
+    <!-- Profile Header -->
+    <section class="profile-header">
+        <div class="container">
+            <div class="profile-header-content">
+                <div class="avatar-section">
+                    <div class="avatar-container">
+                        <img src="assets/images/default-avatar.svg" alt="Avatar" id="profileAvatar">
+                        <button class="avatar-edit-btn" onclick="document.getElementById('avatarInput').click()">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                    </div>
+                    <h2 id="profileName">Nombre Apellido</h2>
+                    <p id="profileEmail">email@ejemplo.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Content -->
+    <section class="profile-content">
+        <div class="container">
+            <div class="profile-grid">
+                <!-- Sidebar -->
+                <aside class="profile-sidebar">
+                    <nav class="profile-nav">
+                        <a href="#informacion" class="profile-nav-item active" data-tab="informacion">
+                            <i class="fas fa-user"></i>
+                            <span>Información Personal</span>
+                        </a>
+                        <a href="#seguridad" class="profile-nav-item" data-tab="seguridad">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Seguridad</span>
+                        </a>
+                        <a href="#metodos-pago" class="profile-nav-item" data-tab="metodos-pago">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Métodos de Pago</span>
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Tabs -->
+                <div class="profile-main">
+                    <!-- Información Personal Tab -->
+                    <div class="profile-tab active" id="tab-informacion">
+                        <div class="tab-header">
+                            <h3>Información Personal</h3>
+                            <p>Actualiza tu información personal</p>
+                        </div>
+                        <form id="profileForm" class="profile-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first_name">Nombre</label>
+                                    <input type="text" id="first_name" name="first_name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="last_name">Apellido</label>
+                                    <input type="text" id="last_name" name="last_name">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Correo Electrónico</label>
+                                <input type="email" id="email" name="email" disabled>
+                                <small>El correo no se puede cambiar</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Teléfono</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+54 9 351 XXX XXXX">
+                            </div>
+                            <div id="profileMessage" class="form-message"></div>
+                            <button type="submit" class="save-btn">
+                                <i class="fas fa-save"></i> Guardar Cambios
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Seguridad Tab -->
+                    <div class="profile-tab" id="tab-seguridad">
+                        <div class="tab-header">
+                            <h3>Cambiar Contraseña</h3>
+                            <p>Actualiza tu contraseña regularmente</p>
+                        </div>
+                        <form id="passwordForm" class="profile-form">
+                            <div class="form-group">
+                                <label for="current_password">Contraseña Actual</label>
+                                <input type="password" id="current_password" name="current_password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new_password">Nueva Contraseña</label>
+                                <input type="password" id="new_password" name="new_password" required minlength="6">
+                                <small>Mínimo 6 caracteres</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm_password">Confirmar Nueva Contraseña</label>
+                                <input type="password" id="confirm_password" name="confirm_password" required>
+                            </div>
+                            <div id="passwordMessage" class="form-message"></div>
+                            <button type="submit" class="save-btn">
+                                <i class="fas fa-lock"></i> Cambiar Contraseña
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Métodos de Pago Tab -->
+                    <div class="profile-tab" id="tab-metodos-pago">
+                        <div class="tab-header">
+                            <h3>Métodos de Pago</h3>
+                            <p>Gestiona tus métodos de pago</p>
+                        </div>
+                        
+                        <div class="payment-methods-list" id="paymentMethodsList">
+                            <!-- Payment methods will be loaded here -->
+                        </div>
+
+                        <button class="add-payment-btn" onclick="showAddPaymentModal()">
+                            <i class="fas fa-plus"></i> Agregar Método de Pago
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Payment Modal -->
+    <div class="modal" id="addPaymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agregar Método de Pago</h3>
+                <button class="modal-close" onclick="closePaymentModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="paymentForm" class="modal-form">
+                <div class="form-group">
+                    <label>Tipo de Pago</label>
+                    <div class="payment-types">
+                        <label class="payment-type-option">
+                            <input type="radio" name="payment_type" value="visa" required>
+                            <span class="payment-type-card">
+                                <i class="fab fa-cc-visa"></i> Visa
+                            </span>
+                        </label>
+                        <label class="payment-type-option">
+                            <input type="radio" name="payment_type" value="mastercard">
+                            <span class="payment-type-card">
+                                <i class="fab fa-cc-mastercard"></i> Mastercard
+                            </span>
+                        </label>
+                        <label class="payment-type-option">
+                            <input type="radio" name="payment_type" value="amex">
+                            <span class="payment-type-card">
+                                <i class="fab fa-cc-amex"></i> American Express
+                            </span>
+                        </label>
+                        <label class="payment-type-option">
+                            <input type="radio" name="payment_type" value="mercadopago">
+                            <span class="payment-type-card">
+                                <i class="fas fa-wallet"></i> Mercado Pago
+                            </span>
+                        </label>
+                        <label class="payment-type-option">
+                            <input type="radio" name="payment_type" value="transferencia">
+                            <span class="payment-type-card">
+                                <i class="fas fa-university"></i> Transferencia
+                            </span>
+                        </label>
+                        <label class="payment-type-option">
+                            <input type="radio" name="payment_type" value="efectivo">
+                            <span class="payment-type-card">
+                                <i class="fas fa-money-bill-wave"></i> Efectivo
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="card-fields" id="cardFields">
+                    <div class="form-group">
+                        <label for="card_number">Número de Tarjeta</label>
+                        <input type="text" id="card_number" maxlength="16" placeholder="1234 5678 9012 3456">
+                    </div>
+                    <div class="form-group">
+                        <label for="card_holder">Titular de la Tarjeta</label>
+                        <input type="text" id="card_holder" placeholder="NOMBRE APELLIDO">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry_date">Fecha de Vencimiento</label>
+                            <input type="text" id="expiry_date" placeholder="MM/YYYY" maxlength="7">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                </div>
+
+                <label class="default-payment">
+                    <input type="checkbox" id="is_default">
+                    <span>Establecer como método de pago predeterminado</span>
+                </label>
+
+                <div id="paymentMessage" class="form-message"></div>
+
+                <button type="submit" class="save-btn">
+                    <i class="fas fa-plus"></i> Agregar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        © 2026 <strong>Montizal</strong>. Todos los derechos reservados.
+                    </p>
+                    <p class="developed-by">
+                        Desarrollado por <strong>Ag Studios 2026</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/perfil.js"></script>
+</body>
+</html>
+

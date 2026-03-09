@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/catalogo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @font-face {
+            font-family: 'Mea Culpa';
+            src: url('assets/fonts/MeaCulpa-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">Montizal</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Inicio</a></li>
+                <li><a href="catalogo.html" class="nav-link active">Catálogo</a></li>
+                <li id="authLinks">
+                    <a href="login.html" class="nav-link btn-login">Iniciar Sesión</a>
+                    <a href="register.html" class="nav-link btn-register">Registrarse</a>
+                </li>
+                <li id="userMenu" class="user-menu" style="display: none;">
+                    <a href="#" class="nav-link user-link">
+                        <img src="assets/images/default-avatar.svg" alt="Avatar" id="navAvatar" class="user-avatar-small">
+                        <span id="userName">Usuario</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="perfil.html" class="dropdown-item">
+                            <i class="fas fa-user"></i> Mi Perfil
+                        </a>
+                        <a href="checkout.html" class="dropdown-item">
+                            <i class="fas fa-shopping-cart"></i> Mi Carrito
+                        </a>
+                        <a href="#" onclick="logout()" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                        </a>
+                    </div>
+                </li>
+                <li id="cartLink" style="display: none;">
+                    <a href="#" class="nav-link cart-link" onclick="openCartModal(); return false;">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-link">Inicio</a>
+        <a href="catalogo.html" class="mobile-link">Catálogo</a>
+        <div id="mobileAuthLinks">
+            <a href="login.html" class="mobile-link">Iniciar Sesión</a>
+            <a href="register.html" class="mobile-link">Registrarse</a>
+        </div>
+        <div id="mobileUserMenu" style="display: none;">
+            <a href="perfil.html" class="mobile-link">Mi Perfil</a>
+            <a href="#" onclick="logout()" class="mobile-link">Cerrar Sesión</a>
+        </div>
+    </div>
+
+    <!-- Catalog Header -->
+    <section class="catalog-header">
+        <div class="container">
+            <h1 class="fade-in">Catálogo de Perfumes</h1>
+            <p class="fade-in">Descubre nuestra colección completa de fragancias artesanales</p>
+            <div class="breadcrumb fade-in">
+                <a href="index.html">Inicio</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Catálogo</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog-section">
+        <div class="catalog-container">
+            <div class="catalog-layout">
+                <!-- Filters Sidebar -->
+                <aside class="catalog-filters">
+                    <div class="filters-header">
+                        <h3><i class="fas fa-filter"></i> Filtros</h3>
+                        <button class="clear-filters" id="clearFilters">Limpiar</button>
+                    </div>
+                    
+                    <!-- Search -->
+                    <div class="filter-group">
+                        <label class="filter-label">Buscar</label>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Qué producto buscas?">
+                        </div>
+                    </div>
+                    
+                    <!-- Category Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Categoría</label>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="perfumes">
+                                <span class="checkmark"></span>
+                                Perfumes
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="lociones">
+                                <span class="checkmark"></span>
+                                Lociones
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="cremas">
+                                <span class="checkmark"></span>
+                                Cremas
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="maquillajes">
+                                <span class="checkmark"></span>
+                                Maquillajes
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="category" value="accesorios">
+                                <span class="checkmark"></span>
+                                Accesorios
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Price Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Rango de Precio</label>
+                        <div class="price-inputs">
+                            <input type="number" id="minPrice" placeholder="Mín" min="0">
+                            <span>-</span>
+                            <input type="number" id="maxPrice" placeholder="Máx" min="0">
+                        </div>
+                    </div>
+                    
+                    <!-- Aroma Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Tipo de Aroma</label>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="aroma" value="floral">
+                                <span class="checkmark"></span>
+                                Floral
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="aroma" value="fresco">
+                                <span class="checkmark"></span>
+                                Fresco
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="aroma" value="amaderado">
+                                <span class="checkmark"></span>
+                                Amaderado
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" name="aroma" value="dulce">
+                                <span class="checkmark"></span>
+                                Dulce
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="apply-filters-btn" id="applyFilters">
+                        <i class="fas fa-search"></i> Aplicar Filtros
+                    </button>
+                </aside>
+                
+                <!-- Products Grid -->
+                <div class="catalog-products">
+                    <div class="products-header">
+                        <span class="results-count" id="resultsCount">16 productos encontrados</span>
+                        <div class="sort-options">
+                            <label>Ordenar por:</label>
+                            <select id="sortSelect">
+                                <option value="relevance">Relevancia</option>
+                                <option value="price-asc">Menor precio</option>
+                                <option value="price-desc">Mayor precio</option>
+                                <option value="name">Nombre A-Z</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be rendered by JavaScript -->
+                    </div>
+                    
+                    <div class="no-results" id="noResults" style="display: none;">
+                        <i class="fas fa-search"></i>
+                        <h3>No se encontraron productos</h3>
+                        <p>Intenta con otros filtros o términos de búsqueda</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-column">
+                        <div class="footer-logo">
+                            <span class="logo-text">Montizal</span>
+                        </div>
+                        <p class="footer-description">
+                            <strong>Perfumes Caseros</strong> - Fragancias artesanales únicas 
+                            creadas con pasión y dedicación en Alberdi, Córdoba.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Enlaces Rápidos</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html">Inicio</a></li>
+                            <li><a href="catalogo.html">Catálogo</a></li>
+                            <li><a href="index.html#nosotros">Sobre Nosotros</a></li>
+                            <li><a href="index.html#historia">Nuestra Historia</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Categorías</h4>
+                        <ul class="footer-links">
+                            <li><a href="#">Perfumes</a></li>
+                            <li><a href="#">Lociones</a></li>
+                            <li><a href="#">Cremas</a></li>
+                            <li><a href="#">Maquillajes</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Contacto</h4>
+                        <ul class="footer-contact">
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Alberdi, Córdoba, Argentina</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone"></i>
+                                <span>+54 9 351 XXX XXXX</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span>contacto@montizal.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        © 2026 <strong>Montizal</strong>. Todos los derechos reservados.
+                    </p>
+                    <p class="developed-by">
+                        Desarrollado por <strong>Ag Studios 2026</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div class="product-modal" id="productModal">
+        <div class="modal-overlay" onclick="closeProductModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProductModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalProductImage" src="" alt="">
+                    <span class="modal-discount" id="modalDiscount"></span>
+                </div>
+                <div class="modal-details">
+                    <span class="modal-category" id="modalCategory"></span>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <p class="modal-description" id="modalDescription"></p>
+                    <div class="modal-aroma">
+                        <i class="fas fa-spa"></i>
+                        <span id="modalAroma"></span>
+                    </div>
+                    <div class="modal-price-info">
+                        <span class="modal-price-label">Precio:</span>
+                        <div class="modal-price">
+                            <span class="current-price" id="modalPrice"></span>
+                            <span class="original-price" id="modalOriginalPrice"></span>
+                        </div>
+                        <span class="modal-iva">IVA incluido</span>
+                    </div>
+                    <div class="modal-payment-info">
+                        <h4><i class="fas fa-credit-card"></i> Formas de Pago</h4>
+                        <ul>
+                            <li><i class="fab fa-cc-visa"></i> Visa</li>
+                            <li><i class="fab fa-cc-mastercard"></i> Mastercard</li>
+                            <li><i class="fab fa-cc-amex"></i> American Express</li>
+                            <li><i class="fas fa-mobile-alt"></i> Mercado Pago</li>
+                            <li><i class="fas fa-university"></i> Transferencia</li>
+                            <li><i class="fas fa-money-bill-wave"></i> Efectivo</li>
+                        </ul>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn-buy-now" onclick="buyNow()">
+                            <i class="fas fa-bolt"></i> Comprar Ahora
+                        </button>
+                        <button class="btn-add-cart" onclick="addToCartFromModal()">
+                            <i class="fas fa-shopping-cart"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Slide-out Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-overlay" onclick="closeCartModal()"></div>
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Mi Carrito</h3>
+                <button class="cart-close" onclick="closeCartModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be rendered here -->
+            </div>
+            <div class="cart-footer" id="cartFooter" style="display: none;">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span class="total-price" id="cartTotal">$0</span>
+                </div>
+                <div class="cart-payment-methods">
+                    <h4><i class="fas fa-credit-card"></i> Forma de Pago</h4>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="visa" checked>
+                            <i class="fab fa-cc-visa"></i> Visa
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="mastercard">
+                            <i class="fab fa-cc-mastercard"></i> Mastercard
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="mercadopago">
+                            <i class="fas fa-mobile-alt"></i> Mercado Pago
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment" value="efectivo">
+                            <i class="fas fa-money-bill-wave"></i> Efectivo
+                        </label>
+                    </div>
+                </div>
+                <button class="btn-checkout" onclick="processCheckout()">
+                    <i class="fas fa-lock"></i> Pagar Ahora
+                </button>
+            </div>
+            <div class="cart-empty" id="cartEmpty">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Tu carrito está vacío</p>
+                <span>Agrega productos para verlos aquí</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-overlay" onclick="closeSuccessModal()"></div>
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>¡Pago Exitoso!</h2>
+            <p>Tu pago ha sido procesado correctamente</p>
+            <div class="success-delivery">
+                <i class="fas fa-truck"></i>
+                <span>Tu pedido llegará en <strong id="deliveryTime">15-30</strong> minutos</span>
+            </div>
+            <button class="btn-continue" onclick="closeSuccessModal()">
+                <i class="fas fa-arrow-right"></i> Continuar Comprando
+            </button>
+        </div>
+    </div>
+
+    <script src="js/catalogo.js"></script>
+</body>
+</html>
+

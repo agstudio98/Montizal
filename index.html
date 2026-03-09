@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montizal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @font-face {
+            font-family: 'Mea Culpa';
+            src: url('assets/fonts/MeaCulpa-Regular.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        
+        @font-face {
+            font-family: 'Montserrat';
+            src: url('assets/fonts/Montserrat-VariableFont_wght.ttf') format('truetype');
+            font-weight: 100 900;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="logo">
+                <span class="logo-text">Montizal</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                <li><a href="catalogo.html" class="nav-link">Catálogo</a></li>
+                <li id="authLinks">
+                    <a href="login.html" class="nav-link btn-login">Iniciar Sesión</a>
+                    <a href="register.html" class="nav-link btn-register">Registrarse</a>
+                </li>
+                <li id="userMenu" class="user-menu" style="display: none;">
+                    <a href="#" class="nav-link user-link">
+                        <img src="assets/images/default-avatar.svg" alt="Avatar" id="navAvatar" class="user-avatar-small">
+                        <span id="userName">Usuario</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="perfil.html" class="dropdown-item">
+                            <i class="fas fa-user"></i> Mi Perfil
+                        </a>
+                        <a href="checkout.html" class="dropdown-item">
+                            <i class="fas fa-shopping-cart"></i> Mi Carrito
+                        </a>
+                        <a href="#" onclick="logout()" class="dropdown-item">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                        </a>
+                    </div>
+                </li>
+                <li id="cartLink" style="display: none;">
+                    <a href="checkout.html" class="nav-link cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#inicio" class="mobile-link">Inicio</a>
+        <a href="catalogo.html" class="mobile-link">Catálogo</a>
+        <div id="mobileAuthLinks">
+            <a href="login.html" class="mobile-link">Iniciar Sesión</a>
+            <a href="register.html" class="mobile-link">Registrarse</a>
+        </div>
+        <div id="mobileUserMenu" style="display: none;">
+            <a href="perfil.html" class="mobile-link">Mi Perfil</a>
+            <a href="#" onclick="logout()" class="mobile-link">Cerrar Sesión</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-background">
+            <div class="hero-pattern"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">Perfumes Caseros</div>
+            <h1 class="hero-title">
+                Fragancias <span class="highlight">Únicas</span><br>
+                Para Tu Estilo
+            </h1>
+            <p class="hero-subtitle">
+                Descubre nuestra colección de perfumes artesanales, lociones y fragancias 
+                exclusivas elaboradas con los mejores ingredientes.
+            </p>
+            <div class="hero-buttons">
+                <a href="catalogo.html" class="btn btn-primary">
+                    <i class="fas fa-shopping-bag"></i>
+                    Ver Catálogo
+                </a>
+                <a href="#marcas" class="btn btn-outline">
+                    <i class="fas fa-star"></i>
+                    Nuestras Marcas
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">20+</span>
+                    <span class="stat-label">Fragancias</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">Categorías</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">1000+</span>
+                    <span class="stat-label">Clientes</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <a href="#marcas">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Nuestras Marcas Section -->
+    <section class="section marcas" id="marcas">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-subtitle">Variedad y Calidad</span>
+                <h2 class="section-title">Nuestras Fragancias</h2>
+                <p class="section-description">
+                    Contamos con las mejores líneas de perfumería artesanal y productos 
+                    de belleza para satisfacer todos tus sentidos.
+                </p>
+            </div>
+            <div class="marcas-grid">
+                <div class="marca-card fade-in">
+                    <div class="marca-icon"><i class="fas fa-spa"></i></div>
+                    <h3>Perfumes Artesanales</h3>
+                    <p>Creaciones únicas</p>
+                </div>
+                <div class="marca-card fade-in">
+                    <div class="marca-icon"><i class="fas fa-wind"></i></div>
+                    <h3>Lociones</h3>
+                    <p>Frescura duradera</p>
+                </div>
+                <div class="marca-card fade-in">
+                    <div class="marca-icon"><i class="fas fa-pump-soap"></i></div>
+                    <h3>Cremas</h3>
+                    <p>Hidratación y aroma</p>
+                </div>
+                <div class="marca-card fade-in">
+                    <div class="marca-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Essencias</h3>
+                    <p>Concentrado puro</p>
+                </div>
+                <div class="marca-card fade-in">
+                    <div class="marca-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Maquillajes</h3>
+                    <p>Belleza completa</p>
+                </div>
+                <div class="marca-card fade-in">
+                    <div class="marca-icon"><i class="fas fa-ring"></i></div>
+                    <h3>Accesorios</h3>
+                    <p>Complementos perfectos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros Section -->
+    <section class="section about" id="nosotros">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image fade-in">
+                    <div class="about-img-wrapper">
+                        <div class="about-pattern"></div>
+                        <div class="about-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text fade-in">
+                    <span class="section-subtitle">Quiénes Somos</span>
+                    <h2 class="section-title">Sobre Nosotros</h2>
+                    <p class="about-description">
+                        <strong>Montizal - Perfumes Caseros</strong> es una empresa familiar dedicada a crear 
+                        fragancias únicas y personalizadas. Nos especializamos en perfumes artesanales 
+                        elaborados con ingredientes de la más alta calidad.
+                    </p>
+                    <p class="about-description">
+                        Nuestra misión es proporcionar experiencias olfactory excepcionales que 
+                        conquisten tus sentidos y te acompañen en cada momento especial.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Naturales</h4>
+                                <p>Ingredientes selectos</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Artesanales</h4>
+                                <p>Hechos a mano</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Calidad</h4>
+                                <p>Garantizada</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Personalizados</h4>
+                                <p>A tu medida</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nuestra Historia Section -->
+    <section class="section historia" id="historia">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-subtitle">Trayectoria</span>
+                <h2 class="section-title">Nuestra Historia</h2>
+                <p class="section-description">
+                    Una historia de pasión por las fragancias que comenzó en el corazón de Córdoba.
+                </p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025</div>
+                        <h3>El Comienzo</h3>
+                        <p>Montizal nace en un pequeño local en Alberdi, Córdoba, 
+                        con la visión de crear perfumes caseros únicos y accesibles.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025</div>
+                        <h3>Los Fundadores</h3>
+                        <p><strong>Abel, Manuela y Lucía Vittore</strong> deciden emprender 
+                        juntos este sueño familiar, aportando cada uno su creatividad y pasión.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2025</div>
+                        <h3>Primera Colección</h3>
+                        <p>Lanzamos nuestra línea inicial de perfumes artesanales 
+                        con 10 fragancias exclusivas.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-year">2026</div>
+                        <h3>Expansión</h3>
+                        <p>Ampliamos nuestro catálogo con lociones, cremas y 
+                        accesorios de perfumería, alcanzando más clientes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medios de Pago Section -->
+    <section class="section pagos" id="pagos">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-subtitle">Facilidad</span>
+                <h2 class="section-title">Medios de Pago</h2>
+                <p class="section-description">
+                    Aceptamos múltiples métodos de pago para tu comodidad y seguridad.
+                </p>
+            </div>
+            <div class="pagos-grid">
+                <div class="pago-card fade-in">
+                    <div class="pago-icon"><i class="fab fa-cc-visa"></i></div>
+                    <span>Visa</span>
+                </div>
+                <div class="pago-card fade-in">
+                    <div class="pago-icon"><i class="fab fa-cc-mastercard"></i></div>
+                    <span>Mastercard</span>
+                </div>
+                <div class="pago-card fade-in">
+                    <div class="pago-icon"><i class="fab fa-cc-amex"></i></div>
+                    <span>American Express</span>
+                </div>
+                <div class="pago-card fade-in">
+                    <div class="pago-icon"><i class="fab fa-paypal"></i></div>
+                    <span>PayPal</span>
+                </div>
+                <div class="pago-card fade-in">
+                    <div class="pago-icon"><i class="fas fa-university"></i></div>
+                    <span>Transferencia</span>
+                </div>
+                <div class="pago-card fade-in">
+                    <div class="pago-icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <span>Efectivo</span>
+                </div>
+                <div class="pago-card fade-in">
+                    <div class="pago-icon"><i class="fab fa-bitcoin"></i></div>
+                    <span>Criptomonedas</span>
+                </div>
+                <div class="pago-card fade-in">
+                    <div class="pago-icon"><i class="fas fa-mobile-pay"></i></div>
+                    <span>Mercado Pago</span>
+                </div>
+            </div>
+            <div class="pagos-security">
+                <div class="security-item fade-in">
+                    <i class="fas fa-lock"></i>
+                    <span>Compra 100% Segura</span>
+                </div>
+                <div class="security-item fade-in">
+                    <i class="fas fa-shield-virus"></i>
+                    <span>Datos Cifrados</span>
+                </div>
+                <div class="security-item fade-in">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Garantía Total</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-column">
+                        <div class="footer-logo">
+                            <span class="logo-text">Montizal</span>
+                        </div>
+                        <p class="footer-description">
+                            <strong>Perfumes Caseros</strong> - Fragancias artesanales únicas 
+                            creadas con pasión y dedicación en Alberdi, Córdoba.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Enlaces Rápidos</h4>
+                        <ul class="footer-links">
+                            <li><a href="#inicio">Inicio</a></li>
+                            <li><a href="catalogo.html">Catálogo</a></li>
+                            <li><a href="#marcas">Nuestras Fragancias</a></li>
+                            <li><a href="#nosotros">Sobre Nosotros</a></li>
+                            <li><a href="#historia">Nuestra Historia</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Categorías</h4>
+                        <ul class="footer-links">
+                            <li><a href="catalogo.html">Perfumes</a></li>
+                            <li><a href="catalogo.html">Lociones</a></li>
+                            <li><a href="catalogo.html">Cremas</a></li>
+                            <li><a href="catalogo.html">Maquillajes</a></li>
+                            <li><a href="catalogo.html">Accesorios</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Contacto</h4>
+                        <ul class="footer-contact">
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Alberdi, Córdoba, Argentina</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone"></i>
+                                <span>+54 9 351 XXX XXXX</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span>contacto@montizal.com</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-clock"></i>
+                                <span>Lun - Sáb: 9:00 - 20:00</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        © 2026 <strong>Montizal</strong>. Todos los derechos reservados.
+                    </p>
+                    <p class="developed-by">
+                        Desarrollado por <strong>Ag Studios 2026</strong>
+                    </p>
+                    <div class="footer-legal">
+                        <a href="#">Términos y Condiciones</a>
+                        <a href="#">Política de Privacidad</a>
+                        <a href="#">Cookies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+
